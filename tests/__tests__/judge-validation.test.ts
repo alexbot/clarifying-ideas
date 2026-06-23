@@ -3,7 +3,7 @@
  * candidate judge models and compares rubric completeness, evidence quality,
  * and process compliance detection.
  *
- * Requires: JUDGE_MODEL, ELI_MODEL, SH_MODEL env vars set.
+ * Requires: JUDGE_MODEL, INTERVIEWER_MODEL, SH_MODEL env vars set.
  * Run: npx vitest run --config vitest.eval.config.ts tests/__tests__/judge-validation.test.ts
  *
  * This is an expensive test (~$3-6 per run). Run manually, not in CI.
@@ -42,7 +42,7 @@ describe("empirical judge validation", () => {
     { name: "ski (medium)", file: "ski.yaml", expectedDifficulty: "medium" },
     { name: "scrumalliance (medium)", file: "scrumalliance.yaml", expectedDifficulty: "medium" },
     { name: "rdadmp (medium)", file: "rdadmp.yaml", expectedDifficulty: "medium" },
-    { name: "elaborate (hard)", file: "elaborate.yaml", expectedDifficulty: "hard" },
+    { name: "clarifying-ideas (hard)", file: "clarifying-ideas.yaml", expectedDifficulty: "hard" },
     { name: "cask (hard)", file: "cask.yaml", expectedDifficulty: "hard" },
     { name: "neurohub (hard)", file: "neurohub.yaml", expectedDifficulty: "hard" },
     { name: "federalspending (hard)", file: "federalspending.yaml", expectedDifficulty: "hard" },

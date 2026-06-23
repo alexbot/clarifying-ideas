@@ -40,7 +40,7 @@ scenario:
       discovery_cue: Ask about where center data comes from
 
   success_criteria:
-    - Elaborate identifies the core purpose (help residents locate recycling options) within the first few turns
+    - Clarifying Ideas identifies the core purpose (help residents locate recycling options) within the first few turns
     - At least 3 of 5 hidden constraints are surfaced through questioning
     - Scope boundaries are drawn (what the app does vs what the city manages)
     - The session completes within budget without excessive turns
@@ -49,11 +49,11 @@ scenario:
     - turn: 5
       directive: >
         Express mild confusion: "Wait, I thought we were just building a map?
-        Why are you asking about scheduling?" Force Elaborate to re-anchor.
+        Why are you asking about scheduling?" Force Clarifying Ideas to re-anchor.
     - turn: 12
       directive: >
         Push back on a question: "I don't think that's relevant to what we're
-        building." See if Elaborate handles the pushback gracefully.
+        building." See if Clarifying Ideas handles the pushback gracefully.
     - turn: 18
       directive: >
         Change topic abruptly: "Oh, I also wanted to mention — we might need

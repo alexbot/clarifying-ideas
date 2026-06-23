@@ -58,7 +58,7 @@ scenario:
       discovery_cue: Ask about how privacy and accessibility interact with other features
 
   success_criteria:
-    - Elaborate identifies at least 3 stakeholder types (elderly user, caregiver, healthcare provider)
+    - Clarifying Ideas identifies at least 3 stakeholder types (elderly user, caregiver, healthcare provider)
     - At least 5 of 8 hidden constraints are surfaced
     - Privacy and accessibility recognized as cross-cutting concerns (not siloed features)
     - Waiting room captures items that surface early but belong in later phases

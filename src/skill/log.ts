@@ -2,7 +2,7 @@
  * Opt-in structured logging for the adapter layer.
  *
  * Enabled by a `.log` marker file in the skill directory. When active, appends
- * structured JSONL entries to `.elaborate/log.jsonl`. When inactive, returns a
+ * structured JSONL entries to `.clarifying-ideas/log.jsonl`. When inactive, returns a
  * no-op logger (null-object pattern).
  *
  * Observation boundary: the logger captures adapter-level and framework-observable
@@ -41,7 +41,7 @@ export function createLogger(
   const markerPath = join(markerDir, ".log");
   if (!existsSync(markerPath)) return noopLogger;
 
-  const logPath = join(logDir, ".elaborate", "log.jsonl");
+  const logPath = join(logDir, ".clarifying-ideas", "log.jsonl");
   mkdirSync(dirname(logPath), { recursive: true });
 
   function write(

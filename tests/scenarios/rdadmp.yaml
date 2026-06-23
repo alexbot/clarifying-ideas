@@ -62,7 +62,7 @@ scenario:
       discovery_cue: Ask about DMP formats or how external DMPs are handled
 
   success_criteria:
-    - Elaborate recognizes the brownfield context (add-on to existing DMP tool)
+    - Clarifying Ideas recognizes the brownfield context (add-on to existing DMP tool)
     - At least 3 of 6 hidden constraints are surfaced
     - At least 4 stakeholder types are identified
     - The distinction between binary and interpretive compliance checks is explored

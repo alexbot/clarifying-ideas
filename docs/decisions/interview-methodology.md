@@ -5,7 +5,7 @@ status: accepted
 
 ## Context
 
-Project elaboration is a broad activity encompassing clarification, analysis, specification, validation, and management of project intent. Elaborate does not attempt to cover the full lifecycle. Instead, it focuses on **clarification** — the activity of drawing out stakeholder needs, turning implicit demands, wishes, and expectations into explicit, structured project definitions.
+Project elaboration is a broad activity encompassing clarification, analysis, specification, validation, and management of project intent. Clarifying Ideas does not attempt to cover the full lifecycle. Instead, it focuses on **clarification** — the activity of drawing out stakeholder needs, turning implicit demands, wishes, and expectations into explicit, structured project definitions.
 
 Even within clarification, many techniques exist. Kvale and Patton catalog interviews, workshops, brainstorming, observation, prototyping, document analysis, and more. These techniques vary in their suitability for AI-assisted dialog:
 
@@ -18,21 +18,21 @@ Even within clarification, many techniques exist. Kvale and Patton catalog inter
 | Workshops / brainstorming | ★★☆☆☆ | Requires group dynamics, simultaneous multi-party ideation |
 | Ethnographic observation | ★☆☆☆☆ | Requires physical presence and tacit behavior observation |
 
-The hierarchy of scope choices is: **project elaboration → clarification → interview → Socratic dialog**. Each step is a deliberate narrowing. Elaborate is not a full project management tool, not a multi-technique clarification platform, and not a free-form conversational agent. It is a structured Socratic interviewer that draws out project intent through dialog.
+The hierarchy of scope choices is: **project elaboration → clarification → interview → Socratic dialog**. Each step is a deliberate narrowing. Clarifying Ideas is not a full project management tool, not a multi-technique clarification platform, and not a free-form conversational agent. It is a structured Socratic interviewer that draws out project intent through dialog.
 
-Multiple academic frameworks inform the interview concerns Elaborate addresses. No single framework covers all concerns — GQM (Basili) provides goal-oriented measurement structure, KAOS provides goal-oriented decomposition, i* and Pohl provide stakeholder modeling, Kvale/Patton interview methodology provides the activity model, SAST provides assumption surfacing. These were synthesized into a set of interview concerns that converge across sources.
+Multiple academic frameworks inform the interview concerns Clarifying Ideas addresses. No single framework covers all concerns — GQM (Basili) provides goal-oriented measurement structure, KAOS provides goal-oriented decomposition, i* and Pohl provide stakeholder modeling, Kvale/Patton interview methodology provides the activity model, SAST provides assumption surfacing. These were synthesized into a set of interview concerns that converge across sources.
 
 ## Decision
 
 ### 1. Methodology scope
 
-Elaborate conducts **interview-based Socratic clarification**. The script (deterministic process logic) applies structured interview techniques through dialog; the agent (LLM) provides the semantic capabilities — natural language understanding, question composition, extraction, contradiction detection — that make the interview work.
+Clarifying Ideas conducts **interview-based Socratic clarification**. The script (deterministic process logic) applies structured interview techniques through dialog; the agent (LLM) provides the semantic capabilities — natural language understanding, question composition, extraction, contradiction detection — that make the interview work.
 
 Socratic questioning's six categories (clarification, assumption probing, evidence probing, viewpoint exploration, implication exploration, meta-questions) provide the questioning backbone. A 2025 study on LLM-conducted interviews validates that LLM-based interview clarification achieves capture rates comparable to human interviewers.
 
 ### 2. Framework synthesis
 
-Elaborate draws from multiple academic frameworks, each contributing to specific interview concerns:
+Clarifying Ideas draws from multiple academic frameworks, each contributing to specific interview concerns:
 
 | Interview Concern | Primary Framework(s) | What It Provides |
 |---------------------|---------------------|------------------|
@@ -68,7 +68,7 @@ The specific phase set, ordering, and linear execution reflect the current imple
 
 **Positive:**
 
-- Reader understands Elaborate's theoretical grounding and deliberate scope
+- Reader understands Clarifying Ideas's theoretical grounding and deliberate scope
 - Scope is explicit: interview-based clarification, not full project management
 - Framework attributions prevent accidental divergence from theoretical foundations
 - Multi-framework synthesis draws on the strongest aspect of each

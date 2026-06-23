@@ -38,7 +38,7 @@ ESLint `no-restricted-imports` rule in `eslint.config.js` enforces the layer bou
 
 ### No root entry point
 
-The package uses a toolkit model with 4 subpath exports (`elaborate/durable`, `elaborate/interview`, `elaborate/phases`, `elaborate/skill`) in `package.json`. No `src/index.ts` exists. This prevents consumers from importing everything and reinforces layer awareness.
+The package uses a toolkit model with 4 subpath exports (`clarifying-ideas/durable`, `clarifying-ideas/interview`, `clarifying-ideas/phases`, `clarifying-ideas/skill`) in `package.json`. No `src/index.ts` exists. This prevents consumers from importing everything and reinforces layer awareness.
 
 ### Domain vocabulary exclusion from lower layers
 

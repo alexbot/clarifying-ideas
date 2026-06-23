@@ -3,7 +3,7 @@
  *
  * Operationalized as: every confirmed artifact (confidence ≥ 0.9) must have been
  * preceded by a user prompt (confirmation) in the same phase. If a phase has
- * confirmed artifacts but no confirmation prompt, Elaborate self-resolved.
+ * confirmed artifacts but no confirmation prompt, Clarifying Ideas self-resolved.
  */
 
 import type { ValidatorInput, ValidatorResult } from "./types.js";

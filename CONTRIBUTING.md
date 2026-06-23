@@ -1,4 +1,4 @@
-# Contributing to Elaborate
+# Contributing to Clarifying Ideas
 
 ## Prerequisites
 
@@ -8,8 +8,8 @@
 ## Setup
 
 ```bash
-git clone https://github.com/alexbot/elaborate.git
-cd elaborate
+git clone https://github.com/alexbot/clarifying-ideas.git
+cd clarifying-ideas
 npm install
 npm run build
 ```
@@ -40,7 +40,7 @@ If you're not sure which layer your change belongs in, `durable` and `interview`
 
 ## Finding work
 
-Browse [open issues](https://github.com/alexbot/elaborate/issues) labeled [`good-first-issue`](https://github.com/alexbot/elaborate/issues?q=label%3Agood-first-issue) or [`help-wanted`](https://github.com/alexbot/elaborate/issues?q=label%3Ahelp-wanted).
+Browse [open issues](https://github.com/alexbot/clarifying-ideas/issues) labeled [`good-first-issue`](https://github.com/alexbot/clarifying-ideas/issues?q=label%3Agood-first-issue) or [`help-wanted`](https://github.com/alexbot/clarifying-ideas/issues?q=label%3Ahelp-wanted).
 
 Area labels match the architecture layers: `interview`, `phases`, `durable`, `skill`.
 

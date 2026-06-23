@@ -1,10 +1,10 @@
 /**
- * Build the deployable skill bundle: SKILL.md + bundled elaborate.cjs
+ * Build the deployable skill bundle: SKILL.md + bundled clarifying-ideas.cjs
  *
- * Output: skills/elaborate/
- *   ├── SKILL.md              (copied from src/skill/)
+ * Output: skills/clarifying-ideas/
+ *   ├── SKILL.md                  (copied from src/skill/)
  *   └── scripts/
- *       └── elaborate.cjs     (single file, all dependencies included)
+ *       └── clarifying-ideas.cjs  (single file, all dependencies included)
  */
 
 import * as esbuild from "esbuild";
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
 
-const outDir = `${root}/skills/elaborate/scripts`;
+const outDir = `${root}/skills/clarifying-ideas/scripts`;
 
 mkdirSync(outDir, { recursive: true });
 
@@ -25,15 +25,15 @@ await esbuild.build({
   platform: "node",
   target: "node18",
   format: "cjs",
-  outfile: `${outDir}/elaborate.cjs`,
+  outfile: `${outDir}/clarifying-ideas.cjs`,
   minify: true,
   sourcemap: "external",
   sourcesContent: false,
   banner: { js: "#!/usr/bin/env node" },
 });
 
-appendFileSync(`${outDir}/elaborate.cjs`, "\n//# sourceMappingURL=elaborate.cjs.map\n");
+appendFileSync(`${outDir}/clarifying-ideas.cjs`, "\n//# sourceMappingURL=clarifying-ideas.cjs.map\n");
 
-copyFileSync(`${root}/src/skill/SKILL.md`, `${root}/skills/elaborate/SKILL.md`);
+copyFileSync(`${root}/src/skill/SKILL.md`, `${root}/skills/clarifying-ideas/SKILL.md`);
 
-console.log("Skill built → skills/elaborate/");
+console.log("Skill built → skills/clarifying-ideas/");

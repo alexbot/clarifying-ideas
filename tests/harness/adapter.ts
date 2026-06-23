@@ -1,5 +1,5 @@
 /**
- * Programmatic adapter functions for driving Elaborate sessions.
+ * Programmatic adapter functions for driving Clarifying Ideas sessions.
  *
  * Mirrors the adapter's CLI flow (start/response/inference) without
  * the CLI argument parsing or process.exit calls. Each function creates

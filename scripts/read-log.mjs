@@ -1,10 +1,10 @@
 /**
- * Render .elaborate/log.jsonl as a human-readable transcript.
+ * Render .clarifying-ideas/log.jsonl as a human-readable transcript.
  *
  * Usage:
  *   node scripts/read-log.mjs [--session <id>] [--log <path>] [--debug]
  *
- * Defaults: latest session in .elaborate/log.jsonl, debug off.
+ * Defaults: latest session in .clarifying-ideas/log.jsonl, debug off.
  */
 
 import { readFileSync } from "node:fs";
@@ -19,7 +19,7 @@ function getArg(name) {
   return undefined;
 }
 
-const logPath = getArg("--log") ?? ".elaborate/log.jsonl";
+const logPath = getArg("--log") ?? ".clarifying-ideas/log.jsonl";
 const sessionOverride = getArg("--session");
 const debug = args.includes("--debug");
 

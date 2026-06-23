@@ -15,11 +15,11 @@ npm-debug.log*
 dist/
 
 # Skill build artifacts (source maps not distributed)
-skills/elaborate/scripts/*.map
+skills/clarifying-ideas/scripts/*.map
 skills-lock.json
 
 # Runtime state (generated per-session)
-.elaborate/
+.clarifying-ideas/
 
 # Environment files
 .env

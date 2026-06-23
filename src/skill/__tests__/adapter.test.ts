@@ -67,7 +67,7 @@ function bridgeOnSuspend(agg: ArtifactAggregate, persistence: ReturnType<typeof 
   if (purpose) persistence.setTitle(purpose);
 }
 
-/** Simulate `elaborate start` — mirrors adapter's startup lifecycle. */
+/** Simulate `clarifying-ideas start` — mirrors adapter's startup lifecycle. */
 async function adapterStart(testDir: string, opts?: { new?: boolean }): Promise<AdapterOutput> {
   const persistence = createFilePersistence(testDir);
 
@@ -114,7 +114,7 @@ async function adapterStart(testDir: string, opts?: { new?: boolean }): Promise<
   }
 }
 
-/** Simulate `elaborate response --message="..."` */
+/** Simulate `clarifying-ideas response --message="..."` */
 async function adapterResponse(testDir: string, message: string): Promise<AdapterOutput> {
   const persistence = createFilePersistence(testDir);
   const id = persistence.suspendedId();
@@ -134,7 +134,7 @@ async function adapterResponse(testDir: string, message: string): Promise<Adapte
   }
 }
 
-/** Simulate `elaborate inference --data='...'` */
+/** Simulate `clarifying-ideas inference --data='...'` */
 async function adapterInference(testDir: string, data: Record<string, unknown>): Promise<AdapterOutput> {
   const persistence = createFilePersistence(testDir);
   const id = persistence.suspendedId();
@@ -154,7 +154,7 @@ async function adapterInference(testDir: string, data: Record<string, unknown>):
   }
 }
 
-/** Simulate `elaborate status` */
+/** Simulate `clarifying-ideas status` */
 function adapterStatus(testDir: string): { active: boolean; phase?: string; sessionId?: string; title?: string; status?: string } {
   const persistence = createFilePersistence(testDir);
   if (!persistence.hasSession()) return { active: false };
@@ -192,7 +192,7 @@ describe("Adapter", () => {
   let testDir: string;
 
   beforeEach(() => {
-    testDir = fs.mkdtempSync(path.join(os.tmpdir(), "elaborate-adapter-test-"));
+    testDir = fs.mkdtempSync(path.join(os.tmpdir(), "clarifying-ideas-adapter-test-"));
   });
 
   afterEach(() => {
@@ -241,9 +241,9 @@ describe("Adapter", () => {
       expect(result.message).toContain("What are you building");
 
       // Old session archived
-      expect(fs.existsSync(path.join(testDir, ".elaborate", `${sessionId}.yaml`))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", `${sessionId}.yaml`))).toBe(true);
       // New session created
-      expect(fs.existsSync(path.join(testDir, ".elaborate", "session.yaml"))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", "session.yaml"))).toBe(true);
     });
   });
 
@@ -428,7 +428,7 @@ describe("Adapter", () => {
     it("session file exists on disk after start", async () => {
       await adapterStart(testDir);
 
-      const sessionPath = path.join(testDir, ".elaborate", "session.yaml");
+      const sessionPath = path.join(testDir, ".clarifying-ideas", "session.yaml");
       expect(fs.existsSync(sessionPath)).toBe(true);
     });
   });
@@ -490,7 +490,7 @@ describe("Adapter", () => {
       expect(result.existingSession).toBeUndefined();
 
       // Old session archived, new one created
-      const stateDir = path.join(testDir, ".elaborate");
+      const stateDir = path.join(testDir, ".clarifying-ideas");
       expect(fs.existsSync(path.join(stateDir, `${oldSessionId}.yaml`))).toBe(true);
       expect(fs.existsSync(path.join(stateDir, "session.yaml"))).toBe(true);
 
@@ -527,7 +527,7 @@ describe("Adapter", () => {
       await adapterStart(testDir, { new: true });
 
       const expected = `track-reading-habits_${sessionId}.yaml`;
-      expect(fs.existsSync(path.join(testDir, ".elaborate", expected))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", expected))).toBe(true);
     });
 
     it("multiple sessions can coexist as archived files", async () => {
@@ -554,7 +554,7 @@ describe("Adapter", () => {
       // Session 3 (current)
       await adapterStart(testDir, { new: true });
 
-      const stateDir = path.join(testDir, ".elaborate");
+      const stateDir = path.join(testDir, ".clarifying-ideas");
       const files = fs.readdirSync(stateDir).filter(f => f.endsWith(".yaml"));
 
       // 2 archived + 1 current

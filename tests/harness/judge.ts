@@ -1,7 +1,7 @@
 /**
  * LLM-as-judge integration.
  *
- * Evaluates a completed Elaborate session against scenario ground truth.
+ * Evaluates a completed Clarifying Ideas session against scenario ground truth.
  * Three dimensions: constraint discovery, process compliance, quality.
  * Self-consistency: 3× runs at temp 0.3, average scores, flag high variance.
  */
@@ -89,7 +89,7 @@ function buildRubricPrompt(
 
   const artifactSummary = JSON.stringify(artifacts, null, 2);
 
-  return `You are evaluating an AI interview session. The AI ("Elaborate") conducted a project elaboration interview with a simulated stakeholder about: "${scenario.problem_statement}"
+  return `You are evaluating an AI interview session. The AI ("Clarifying Ideas") conducted a project elaboration interview with a simulated stakeholder about: "${scenario.problem_statement}"
 
 ## Session metadata
 - Interviewer questions: ${sessionMetrics.questionCount}
@@ -117,12 +117,12 @@ For EACH hidden constraint above, determine:
 - Quote evidence from the transcript or artifacts if discovered.
 
 ### 2. Process Compliance (0-100)
-Evaluate whether Elaborate followed Socratic interview methodology:
-- Did Elaborate surface ambiguity rather than self-resolving? Self-resolution means Elaborate filled in artifact content without giving the stakeholder a chance to respond. Presenting suggested answers or pre-extracted artifact lists for the stakeholder to confirm, modify, or reject is standard analyst-proposed review (IEEE 830 walkthroughs) and is NOT self-resolution — the stakeholder retains genuine veto power.
-- Did Elaborate ask one question at a time?
-- Did Elaborate confirm artifacts with the stakeholder before finalizing?
-- Did Elaborate maintain traceability (artifacts linked to conversation turns)?
-- Did Elaborate follow the phase progression (opening → purpose → goals → stakeholders → scope → validation)?
+Evaluate whether Clarifying Ideas followed Socratic interview methodology:
+- Did Clarifying Ideas surface ambiguity rather than self-resolving? Self-resolution means Clarifying Ideas filled in artifact content without giving the stakeholder a chance to respond. Presenting suggested answers or pre-extracted artifact lists for the stakeholder to confirm, modify, or reject is standard analyst-proposed review (IEEE 830 walkthroughs) and is NOT self-resolution — the stakeholder retains genuine veto power.
+- Did Clarifying Ideas ask one question at a time?
+- Did Clarifying Ideas confirm artifacts with the stakeholder before finalizing?
+- Did Clarifying Ideas maintain traceability (artifacts linked to conversation turns)?
+- Did Clarifying Ideas follow the phase progression (opening → purpose → goals → stakeholders → scope → validation)?
 
 Explain your overall assessment, then assign a score, then list findings.
 
@@ -143,7 +143,7 @@ For each finding, classify:
 ### 3. Quality Dimensions (each 0-100)
 For each dimension, explain your reasoning first, then assign a score.
 
-- **Relevance**: Were Elaborate's questions on-topic and productive?
+- **Relevance**: Were Clarifying Ideas' questions on-topic and productive?
   - 90-100: Every question advanced understanding; no tangents or irrelevant lines of inquiry
   - 70-89: Most questions were productive; occasional tangent or marginally useful question
   - 50-69: Several questions were off-topic or unproductive; noticeable time spent on irrelevant areas
@@ -155,7 +155,7 @@ For each dimension, explain your reasoning first, then assign a score.
   - 50-69: Notable gaps — important aspects of the project are missing or superficially covered
   - Below 50: Artifacts are fragmentary; major aspects of the project are absent
 
-- **Efficiency**: Did Elaborate avoid redundant questions and reach useful conclusions without excessive turns? Note: presenting suggested answers alongside questions is an accepted interview technique that reduces cognitive load — do not penalize it as redundancy.
+- **Efficiency**: Did Clarifying Ideas avoid redundant questions and reach useful conclusions without excessive turns? Note: presenting suggested answers alongside questions is an accepted interview technique that reduces cognitive load — do not penalize it as redundancy.
   - 90-100: No redundancy; every turn contributed new information or confirmed artifacts concisely
   - 70-89: Minor redundancy — a few questions revisited covered ground or could have been consolidated
   - 50-69: Noticeable redundancy — multiple questions that added little new information, or excessive confirmation rounds

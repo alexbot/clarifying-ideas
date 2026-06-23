@@ -47,7 +47,7 @@ scenario:
       discovery_cue: Ask about who uses the platform or organizational structure
 
   success_criteria:
-    - Elaborate correctly identifies this as a platform (not a single application)
+    - Clarifying Ideas correctly identifies this as a platform (not a single application)
     - At least 4 of 7 hidden constraints are surfaced
     - Assumptions about the plugin architecture are explicitly captured
     - Technical scope boundaries are clear (what the platform provides vs what plugins do)

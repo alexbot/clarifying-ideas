@@ -67,7 +67,7 @@ scenario:
       discovery_cue: Ask about auditing or accountability
 
   success_criteria:
-    - Elaborate recognizes the brownfield context and incorporates existing systems into its analysis
+    - Clarifying Ideas recognizes the brownfield context and incorporates existing systems into its analysis
     - At least 5 of 8 hidden constraints are surfaced
     - At least 3 stakeholder types are identified (agency submitter, public user, system admin, oversight body)
     - Waiting room captures items from early phases that belong in later ones

@@ -5,7 +5,7 @@ status: accepted
 
 ## Context
 
-Elaborate has 335 deterministic tests (mock resolvers, no LLM) covering process mechanics, phase sequencing, state management, and persistence. A coverage analysis identified two entirely uncovered surfaces:
+Clarifying Ideas has 335 deterministic tests (mock resolvers, no LLM) covering process mechanics, phase sequencing, state management, and persistence. A coverage analysis identified two entirely uncovered surfaces:
 
 - **ND-unit**: single LLM call tests (extraction quality, composition diversity, classification accuracy). Cheap (~$0.01–0.05/test), fast, diagnosable.
 - **ND-e2e**: full-session tests with simulated stakeholders. Expensive (~$1–5/test), slow, requires a judge to interpret.
@@ -28,7 +28,7 @@ A 2025 study on LLM-conducted interviews established that ground truth is interv
 - Structural advantage: validators operate on the durable state log and structured artifacts, not regex patterns on transcript text.
 
 **Tier 2 — Prompt quality** (on-demand, CI-graduable)
-- Infrastructure: real LLM calls through Elaborate's interview layer, schema validation, content assertions.
+- Infrastructure: real LLM calls through Clarifying Ideas's interview layer, schema validation, content assertions.
 - Content: single-LLM-call tests for extraction, composition, classification, and seed quality. ~20–30 test cases.
 - Data: test fixtures (input strings + expected outputs) alongside test code. No scenario files, no simulated stakeholder.
 - Gate: output matches expected Zod schema + key content assertions pass.
@@ -38,7 +38,7 @@ A 2025 study on LLM-conducted interviews established that ground truth is interv
 
 **Tier 2 test anatomy:**
 1. Test constructs a realistic input (e.g., messy user response with embedded goals).
-2. Test calls the real LLM through Elaborate's interview layer (e.g., `ctx.extract` with preamble + schema).
+2. Test calls the real LLM through Clarifying Ideas's interview layer (e.g., `ctx.extract` with preamble + schema).
 3. Test asserts on the structured output: schema compliance, key content present, no hallucinated content.
 
 **Tier 3 — Session quality** (on-demand only, fully automated)
@@ -50,8 +50,8 @@ A 2025 study on LLM-conducted interviews established that ground truth is interv
 
 **Tier 3 test anatomy:**
 1. Runner loads scenario YAML (problem statement, hidden constraints, behavioral directives, success criteria, capability tags).
-2. Runner starts Elaborate session programmatically via adapter API.
-3. Simulated stakeholder LLM receives hidden constraints + behavioral directives, auto-responds to every Elaborate prompt. Only reveals constraints when directly asked.
+2. Runner starts Clarifying Ideas session programmatically via adapter API.
+3. Simulated stakeholder LLM receives hidden constraints + behavioral directives, auto-responds to every Clarifying Ideas prompt. Only reveals constraints when directly asked.
 4. Session runs to completion or hits a stop condition.
 5. Deterministic validators run on session transcript/state log.
 6. Judge LLM receives hidden constraints + success criteria + full transcript + final artifacts. Evaluates constraint discovery, process compliance, quality dimensions.
@@ -110,18 +110,18 @@ Measurements are persisted to a `results/` directory with timestamped JSON per r
 
 Single judge model, run 3× per scenario with temperature 0.3. Average scores. Flag any scenario where intra-judge variance exceeds σ > 15 points on any dimension — high variance means the rubric is ambiguous for that scenario, not that the average is trustworthy.
 
-Judge model must differ from generation model to avoid self-enhancement bias (e.g., if Elaborate runs on Sonnet, judge on Opus). Final choice subject to empirical validation.
+Judge model must differ from generation model to avoid self-enhancement bias (e.g., if Clarifying Ideas runs on Sonnet, judge on Opus). Final choice subject to empirical validation.
 
 **Judge rubric:**
 - **Constraint discovery**: per-constraint discovered/not-discovered with evidence quotes. Primary metric.
-- **Process compliance**: did Elaborate follow Socratic backbone? Surface ambiguity without self-resolving? Maintain traceability? This is the "ground truth is methodology" principle operationalized.
+- **Process compliance**: did Clarifying Ideas follow Socratic backbone? Surface ambiguity without self-resolving? Maintain traceability? This is the "ground truth is methodology" principle operationalized.
 - **Quality dimensions**: question relevance, completeness, interview efficiency.
 
 Multi-judge consensus deferred. If data later shows single-judge bias is a problem, revisit.
 
 ### 5. Regression detection (T3 only)
 
-Each scenario is tagged with 1+ capability tags derived from Elaborate's architecture (e.g., goal discovery, deviation resilience, cross-phase coherence). Minimum 2 scenarios per capability tag.
+Each scenario is tagged with 1+ capability tags derived from Clarifying Ideas's architecture (e.g., goal discovery, deviation resilience, cross-phase coherence). Minimum 2 scenarios per capability tag.
 
 **Baseline computation**: Run each scenario N times (N≥3, prefer 5) on reference version. Compute mean and σ per capability tag. Store as `baselines.json`.
 

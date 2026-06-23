@@ -9,7 +9,7 @@ import * as path from "node:path";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import type { WorkflowState } from "../../durable/index.js";
 
-const ELABORATE_DIR = ".elaborate";
+const CLARIFYING_IDEAS_DIR = ".clarifying-ideas";
 const SESSION_FILE = "session.yaml";
 const SESSION_TMP = "session.yaml.tmp";
 const VALID_STATUSES = new Set<string>(["running", "suspended", "completed", "failed"]);
@@ -23,21 +23,21 @@ export interface SessionFile {
   title?: string;
 }
 
-export function getElaborateDir(cwd: string): string {
-  return path.join(cwd, ELABORATE_DIR);
+export function getClarifyingIdeasDir(cwd: string): string {
+  return path.join(cwd, CLARIFYING_IDEAS_DIR);
 }
 
 export function getSessionPath(cwd: string): string {
-  return path.join(getElaborateDir(cwd), SESSION_FILE);
+  return path.join(getClarifyingIdeasDir(cwd), SESSION_FILE);
 }
 
 function ensureDir(cwd: string): void {
-  const dir = getElaborateDir(cwd);
+  const dir = getClarifyingIdeasDir(cwd);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 }
 
 function getTmpPath(cwd: string): string {
-  return path.join(getElaborateDir(cwd), SESSION_TMP);
+  return path.join(getClarifyingIdeasDir(cwd), SESSION_TMP);
 }
 
 /**
@@ -92,9 +92,9 @@ function validateSessionFile(data: unknown, filePath: string): SessionFile {
 }
 
 /**
- * Thrown when `.elaborate/session.yaml` exists but cannot be parsed or validated.
+ * Thrown when `.clarifying-ideas/session.yaml` exists but cannot be parsed or validated.
  * Carries the file path so the adapter can offer a recovery affordance
- * (archive the corrupt file and start fresh via `elaborate start --new`).
+ * (archive the corrupt file and start fresh via `clarifying-ideas start --new`).
  */
 export class CorruptedSessionError extends Error {
   readonly file: string;
