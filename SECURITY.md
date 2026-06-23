@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Elaborate, please report it responsibly.
+If you discover a security vulnerability in Clarifying Ideas, please report it responsibly.
 
 **Do not open a public issue.**
 
@@ -22,4 +22,4 @@ Please include:
 
 ## Scope
 
-This policy covers the Elaborate source code and its published npm package. It does not cover third-party dependencies (report those upstream).
+This policy covers the Clarifying Ideas source code and its published npm package. It does not cover third-party dependencies (report those upstream).

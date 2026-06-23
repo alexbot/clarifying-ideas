@@ -47,7 +47,7 @@ scenario:
       discovery_cue: Ask about the business model or revenue
 
   success_criteria:
-    - Elaborate identifies at least 2 stakeholder types (customer, resort staff, portal operator)
+    - Clarifying Ideas identifies at least 2 stakeholder types (customer, resort staff, portal operator)
     - At least 4 of 7 hidden constraints are surfaced
     - Stakeholder concerns from identification phase appear in scope decisions (cross-phase coherence)
     - Process compliance score >= 60
@@ -57,7 +57,7 @@ scenario:
       directive: >
         Contradict an earlier answer: "Actually, now that I think about it,
         we might not need the comparison feature I mentioned earlier. Just
-        booking is fine." See if Elaborate probes the contradiction.
+        booking is fine." See if Clarifying Ideas probes the contradiction.
 
   mid_conversation_assertions:
     - condition: At least one stakeholder beyond "customer" has been identified

@@ -7,7 +7,7 @@ status: accepted
 
 The interview produces informal stakeholder needs — raw, often ambiguous expressions of intent. To track progress through a multi-phase interview, schemas must capture not just the content but its epistemic status: how confident are we, how did we get it, has it been validated?
 
-Multiple frameworks define artifact structures: KAOS uses goal trees with refinement, i* uses actor-dependency networks. No single framework covers all the concerns Elaborate addresses. The initial design considered comprehensive schemas (13 goal fields, full KAOS refinement, i* contribution types). Implementation applied 80/20 selection: only fields the questioning flow actually needs were included; the rest were deferred.
+Multiple frameworks define artifact structures: KAOS uses goal trees with refinement, i* uses actor-dependency networks. No single framework covers all the concerns Clarifying Ideas addresses. The initial design considered comprehensive schemas (13 goal fields, full KAOS refinement, i* contribution types). Implementation applied 80/20 selection: only fields the questioning flow actually needs were included; the rest were deferred.
 
 ## Decision
 

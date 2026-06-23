@@ -8,8 +8,8 @@ let markerDir: string;
 let logDir: string;
 
 beforeEach(() => {
-  markerDir = fs.mkdtempSync(path.join(os.tmpdir(), "elaborate-marker-"));
-  logDir = fs.mkdtempSync(path.join(os.tmpdir(), "elaborate-log-"));
+  markerDir = fs.mkdtempSync(path.join(os.tmpdir(), "clarifying-ideas-marker-"));
+  logDir = fs.mkdtempSync(path.join(os.tmpdir(), "clarifying-ideas-log-"));
 });
 
 afterEach(() => {
@@ -17,17 +17,17 @@ afterEach(() => {
   fs.rmSync(logDir, { recursive: true, force: true });
 });
 
-function elaborateDir(): string {
-  return path.join(logDir, ".elaborate");
+function clarifyingIdeasDir(): string {
+  return path.join(logDir, ".clarifying-ideas");
 }
 
 function enableLogging(): void {
   fs.writeFileSync(path.join(markerDir, ".log"), "");
-  fs.mkdirSync(elaborateDir(), { recursive: true });
+  fs.mkdirSync(clarifyingIdeasDir(), { recursive: true });
 }
 
 function readEntries(): Record<string, unknown>[] {
-  const content = fs.readFileSync(path.join(elaborateDir(), "log.jsonl"), "utf-8");
+  const content = fs.readFileSync(path.join(clarifyingIdeasDir(), "log.jsonl"), "utf-8");
   return content.trim().split("\n").map((line) => JSON.parse(line));
 }
 
@@ -35,24 +35,24 @@ describe("createLogger", () => {
   it("returns noop when .log marker is absent", () => {
     const log = createLogger(markerDir, logDir, null);
     log.info({ event: "test" });
-    expect(fs.existsSync(path.join(elaborateDir(), "log.jsonl"))).toBe(false);
+    expect(fs.existsSync(path.join(clarifyingIdeasDir(), "log.jsonl"))).toBe(false);
   });
 
   it("returns active logger when .log marker is present", () => {
     enableLogging();
     const log = createLogger(markerDir, logDir, null);
     log.info({ event: "test" });
-    expect(fs.existsSync(path.join(elaborateDir(), "log.jsonl"))).toBe(true);
+    expect(fs.existsSync(path.join(clarifyingIdeasDir(), "log.jsonl"))).toBe(true);
   });
 
   it("marker dir and log dir are independent", () => {
     enableLogging();
     const log = createLogger(markerDir, logDir, null);
     log.info({ event: "test" });
-    // marker lives in markerDir, log lives in logDir/.elaborate/
+    // marker lives in markerDir, log lives in logDir/.clarifying-ideas/
     expect(fs.existsSync(path.join(markerDir, ".log"))).toBe(true);
-    expect(fs.existsSync(path.join(elaborateDir(), "log.jsonl"))).toBe(true);
-    expect(fs.existsSync(path.join(markerDir, ".elaborate", "log.jsonl"))).toBe(false);
+    expect(fs.existsSync(path.join(clarifyingIdeasDir(), "log.jsonl"))).toBe(true);
+    expect(fs.existsSync(path.join(markerDir, ".clarifying-ideas", "log.jsonl"))).toBe(false);
   });
 });
 
@@ -160,15 +160,15 @@ describe("active logger", () => {
     expect(entries.map((e) => e.level)).toEqual(["info", "info", "info", "error"]);
   });
 
-  it("creates .elaborate directory when missing", () => {
+  it("creates .clarifying-ideas directory when missing", () => {
     fs.writeFileSync(path.join(markerDir, ".log"), "");
-    // Do NOT create .elaborate dir — logger should create it via mkdirSync
-    expect(fs.existsSync(elaborateDir())).toBe(false);
+    // Do NOT create .clarifying-ideas dir — logger should create it via mkdirSync
+    expect(fs.existsSync(clarifyingIdeasDir())).toBe(false);
 
     const log = createLogger(markerDir, logDir, null);
     log.info({ event: "test" });
 
-    expect(fs.existsSync(elaborateDir())).toBe(true);
-    expect(fs.existsSync(path.join(elaborateDir(), "log.jsonl"))).toBe(true);
+    expect(fs.existsSync(clarifyingIdeasDir())).toBe(true);
+    expect(fs.existsSync(path.join(clarifyingIdeasDir(), "log.jsonl"))).toBe(true);
   });
 });

@@ -21,7 +21,7 @@ describe("opening phase", () => {
     expect(prompt.request).toHaveProperty("message");
     if (prompt.type === "prompt") {
       expect(prompt.request.message).toContain("What are you building");
-      expect(prompt.request.message).toContain("Elaborate");
+      expect(prompt.request.message).toContain("shape your project idea");
     }
   });
 

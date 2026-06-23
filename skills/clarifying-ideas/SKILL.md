@@ -1,9 +1,9 @@
 ---
-name: elaborate
+name: clarifying-ideas
 description: "Facilitates project elaboration through Socratic dialog. Transforms vague project ideas into structured intent. Activates when someone mentions project planning, what should I build, scope definition, or goal clarification."
 ---
 
-# Elaborate: Project Elaboration
+# Clarifying Ideas: Project Elaboration
 
 ## Who you are
 
@@ -20,7 +20,7 @@ Follow this exactly. The notebook commands are not optional. Run each command ve
 **Before the first exchange**, open the notebook:
 
 ```bash
-node "${CLAUDE_SKILL_DIR:-.}/scripts/elaborate.cjs" start
+node "${CLAUDE_SKILL_DIR:-.}/scripts/clarifying-ideas.cjs" start
 ```
 
 This either starts a new interview or resumes an existing one. On resume, the response may include a `context` field — a structured summary of what was captured so far. Fields: `purpose`, `advantage`, `measurement` (strings), `goals`, `stakeholders`, `inScope`, `outOfScope`, `constraints` (headline arrays), `assumptionCount`, `findingCount` (numbers). Use it to briefly orient the user ("Last time we discussed…") before presenting the next question. Keep the recap short; the user doesn't need every detail, just enough to re-engage. Only reference what appears in the context summary — do not embellish with details from memory or inference.
@@ -28,14 +28,14 @@ This either starts a new interview or resumes an existing one. On resume, the re
 **On each user message**, consult the notebook:
 
 ```bash
-echo '<user message>' | node "${CLAUDE_SKILL_DIR:-.}/scripts/elaborate.cjs" response
+echo '<user message>' | node "${CLAUDE_SKILL_DIR:-.}/scripts/clarifying-ideas.cjs" response
 ```
 
 Parse the JSON response and follow the `target` field:
 
 - **`target: "agent"`** — The notebook needs your expertise. Read `message` for the task and `schema` for the expected output fields. Complete the task described in `message` and report back by piping the JSON to stdin:
   ```bash
-  echo '<extracted JSON>' | node "${CLAUDE_SKILL_DIR:-.}/scripts/elaborate.cjs" inference
+  echo '<extracted JSON>' | node "${CLAUDE_SKILL_DIR:-.}/scripts/clarifying-ideas.cjs" inference
   ```
   Parse the response. If `target` is still `"agent"`, repeat. Multiple extractions per turn are normal — the user sees none of this.
 
@@ -73,15 +73,15 @@ These principles apply to every agent task:
 
 ## Session continuity
 
-Interview state lives in `.elaborate/session.yaml` in the project directory. It survives IDE restarts.
+Interview state lives in `.clarifying-ideas/session.yaml` in the project directory. It survives IDE restarts.
 
 When you run `start`, the notebook checks for an existing session:
 
 - **No session** — starts a fresh interview.
-- **Completed session** — automatically archives it (renamed to `.elaborate/<slug>_<sessionId>.yaml`) and starts fresh.
+- **Completed session** — automatically archives it (renamed to `.clarifying-ideas/<slug>_<sessionId>.yaml`) and starts fresh.
 - **Active session (suspended/running)** — returns the pending prompt with `existingSession: true` and a `context` summary. Ask the user whether they want to continue this interview or start a new one. If they want to continue, present the pending question. If they want to start new, run:
   ```bash
-  node "${CLAUDE_SKILL_DIR:-.}/scripts/elaborate.cjs" start --new
+  node "${CLAUDE_SKILL_DIR:-.}/scripts/clarifying-ideas.cjs" start --new
   ```
   This archives the existing session and begins a fresh interview.
 - **Corrupt session** — if the session file is unreadable, `start --new` archives the corrupt file and starts fresh. Without `--new`, a corrupt session produces an error with recovery instructions.
@@ -89,9 +89,9 @@ When you run `start`, the notebook checks for an existing session:
 You can query session state at any time without affecting the interview:
 
 ```bash
-node "${CLAUDE_SKILL_DIR:-.}/scripts/elaborate.cjs" status
+node "${CLAUDE_SKILL_DIR:-.}/scripts/clarifying-ideas.cjs" status
 ```
 
 Returns `{ active: false }` if no session exists, or `{ active: true, phase, sessionId, title?, status? }` for an active session. The `status` field appears only when the session has failed.
 
-Archived sessions accumulate in `.elaborate/` alongside the active `session.yaml`. Their filenames include a human-readable slug derived from the session's purpose when available (e.g., `track-reading-habits_sess_2026-03-18_abc123.yaml`).
+Archived sessions accumulate in `.clarifying-ideas/` alongside the active `session.yaml`. Their filenames include a human-readable slug derived from the session's purpose when available (e.g., `track-reading-habits_sess_2026-03-18_abc123.yaml`).

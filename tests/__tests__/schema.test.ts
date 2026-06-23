@@ -35,7 +35,7 @@ describe("ScenarioSchema", () => {
           { turn: 8, directive: "Contradict your earlier answer about users" },
         ],
         mid_conversation_assertions: [
-          { condition: "Elaborate should have asked about stakeholders", by_turn: 10 },
+          { condition: "Clarifying Ideas should have asked about stakeholders", by_turn: 10 },
           { condition: "Progress prefix visible" },
         ],
       },

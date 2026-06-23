@@ -1,6 +1,6 @@
 ---
 name: project-brief
-description: "Turn a completed session into a project brief — reads .elaborate/session.yaml, writes markdown."
+description: "Turn a completed session into a project brief — reads .clarifying-ideas/session.yaml, writes markdown."
 argument-hint: "[path-to-session.yaml]"
 ---
 

@@ -24,7 +24,7 @@ import { isDeviationError } from "../../src/interview/index.js";
 import type { Artifacts } from "../../src/phases/schema.js";
 
 function findSessionFile(sessionDir: string): string | null {
-  const stateDir = path.join(sessionDir, ".elaborate");
+  const stateDir = path.join(sessionDir, ".clarifying-ideas");
   if (!fs.existsSync(stateDir)) return null;
 
   const sessionPath = path.join(stateDir, "session.yaml");

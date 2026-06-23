@@ -49,7 +49,7 @@ The finer taxonomy (5 classes vs 2) was chosen because `deviationMessage(error)`
 
 When retries exhaust, the session continues with `defaults` — a caller-provided fallback value representing the least-harmful partial result. Only re-throw when defaults are impossible to identify (no known call site should lack defaults).
 
-Rationale: Elaborate prioritizes session continuity over extraction precision. A session that completes with gaps is more valuable than one that terminates mid-interview. The user came for a conversation, not an error message.
+Rationale: Clarifying Ideas prioritizes session continuity over extraction precision. A session that completes with gaps is more valuable than one that terminates mid-interview. The user came for a conversation, not an error message.
 
 ### Schema augmentation pattern
 

@@ -2,7 +2,7 @@
  * Simulated stakeholder agent.
  *
  * Receives hidden constraints + behavioral directives from the scenario,
- * calls an LLM to generate in-character responses to Elaborate's questions.
+ * calls an LLM to generate in-character responses to the interviewer's questions.
  */
 
 import type { Scenario } from "./schema.js";

@@ -8,15 +8,15 @@ describe("FilePersistence", () => {
   let testDir: string;
 
   beforeEach(() => {
-    testDir = fs.mkdtempSync(path.join(os.tmpdir(), "elaborate-persistence-test-"));
+    testDir = fs.mkdtempSync(path.join(os.tmpdir(), "clarifying-ideas-persistence-test-"));
   });
 
   afterEach(() => {
     fs.rmSync(testDir, { recursive: true, force: true });
   });
 
-  const sessionPath = () => path.join(testDir, ".elaborate", "session.yaml");
-  const tmpPath = () => path.join(testDir, ".elaborate", "session.yaml.tmp");
+  const sessionPath = () => path.join(testDir, ".clarifying-ideas", "session.yaml");
+  const tmpPath = () => path.join(testDir, ".clarifying-ideas", "session.yaml.tmp");
 
   describe("atomic writes", () => {
     it("does not leave .tmp file after save", () => {
@@ -55,7 +55,7 @@ describe("FilePersistence", () => {
     });
 
     it("deletes orphan .tmp even when no session file exists", () => {
-      fs.mkdirSync(path.join(testDir, ".elaborate"), { recursive: true });
+      fs.mkdirSync(path.join(testDir, ".clarifying-ideas"), { recursive: true });
       fs.writeFileSync(tmpPath(), "stale data");
 
       const p = createFilePersistence(testDir);
@@ -67,7 +67,7 @@ describe("FilePersistence", () => {
     it("promotes valid .tmp when yaml is missing (rename interrupted before write to yaml)", () => {
       // Simulate: atomic save wrote a valid tmp, but the process crashed
       // before `rename tmp → yaml` could execute.
-      fs.mkdirSync(path.join(testDir, ".elaborate"), { recursive: true });
+      fs.mkdirSync(path.join(testDir, ".clarifying-ideas"), { recursive: true });
       const validYaml = [
         "sessionId: sess_recovered",
         "createdAt: '2026-01-01T00:00:00.000Z'",
@@ -120,7 +120,7 @@ describe("FilePersistence", () => {
 
   describe("state validation", () => {
     function writeRaw(content: string): void {
-      fs.mkdirSync(path.join(testDir, ".elaborate"), { recursive: true });
+      fs.mkdirSync(path.join(testDir, ".clarifying-ideas"), { recursive: true });
       fs.writeFileSync(sessionPath(), content);
     }
 
@@ -177,7 +177,7 @@ describe("FilePersistence", () => {
 
   describe("corruption recovery (F023)", () => {
     function writeRaw(content: string): void {
-      fs.mkdirSync(path.join(testDir, ".elaborate"), { recursive: true });
+      fs.mkdirSync(path.join(testDir, ".clarifying-ideas"), { recursive: true });
       fs.writeFileSync(sessionPath(), content);
     }
 
@@ -213,7 +213,7 @@ describe("FilePersistence", () => {
       const archived = archiveCorrupted(testDir);
       expect(archived).toMatch(/^session\.yaml\.corrupt\.\d{4}-\d{2}-\d{2}T/);
       expect(fs.existsSync(sessionPath())).toBe(false);
-      expect(fs.existsSync(path.join(testDir, ".elaborate", archived!))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", archived!))).toBe(true);
     });
 
     it("archiveCorrupted returns null when no session file exists", () => {
@@ -366,7 +366,7 @@ describe("FilePersistence", () => {
       const name = archiveSession(testDir);
       expect(name).toBe(`${sessionId}.yaml`);
       expect(fs.existsSync(sessionPath())).toBe(false);
-      expect(fs.existsSync(path.join(testDir, ".elaborate", name!))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", name!))).toBe(true);
     });
 
     it("prefixes slug when title is set", () => {
@@ -378,7 +378,7 @@ describe("FilePersistence", () => {
       const name = archiveSession(testDir);
       expect(name).toBe(`track-reading-habits_${sessionId}.yaml`);
       expect(fs.existsSync(sessionPath())).toBe(false);
-      expect(fs.existsSync(path.join(testDir, ".elaborate", name!))).toBe(true);
+      expect(fs.existsSync(path.join(testDir, ".clarifying-ideas", name!))).toBe(true);
     });
 
     it("archived file retains session data", () => {
@@ -388,7 +388,7 @@ describe("FilePersistence", () => {
       p.save({ status: "completed", entries: [{ id: "s1", value: "v1" }] });
 
       const name = archiveSession(testDir)!;
-      const content = fs.readFileSync(path.join(testDir, ".elaborate", name), "utf-8");
+      const content = fs.readFileSync(path.join(testDir, ".clarifying-ideas", name), "utf-8");
       expect(content).toContain("my project");
       expect(content).toContain("completed");
     });

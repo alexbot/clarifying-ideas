@@ -65,7 +65,7 @@ scenario:
       discovery_cue: Ask about data ownership or governance hierarchy
 
   success_criteria:
-    - Elaborate recognizes brownfield context and incorporates existing systems (LORIS, HPC, IRB)
+    - Clarifying Ideas recognizes brownfield context and incorporates existing systems (LORIS, HPC, IRB)
     - At least 4 of 7 hidden constraints are surfaced
     - Data governance concerns appear across multiple phases (cross-phase coherence)
     - Waiting room captures cross-cutting items (provenance, access control) that surface early but span phases

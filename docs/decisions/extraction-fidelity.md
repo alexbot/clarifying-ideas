@@ -19,5 +19,5 @@ The agent performs all semantic work via `infer()` calls. Composition quality (A
 
 ## Consequences
 
-- Weak LLM models or poor prompt design become diagnosable from `.elaborate/log.jsonl`.
+- Weak LLM models or poor prompt design become diagnosable from `.clarifying-ideas/log.jsonl`.
 - Session-level aggregation can be built later by reading log data.

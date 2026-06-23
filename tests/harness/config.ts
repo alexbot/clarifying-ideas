@@ -47,11 +47,11 @@ export function resolveModel(spec: string): LanguageModel {
 
 export function loadModelConfig(): ModelConfig {
   const judgeSpec = process.env.JUDGE_MODEL;
-  const genSpec = process.env.ELI_MODEL;
+  const genSpec = process.env.INTERVIEWER_MODEL;
   const shSpec = process.env.SH_MODEL;
 
   if (!judgeSpec) throw new Error("JUDGE_MODEL env var required (e.g., anthropic:claude-sonnet-4-6-20250514)");
-  if (!genSpec) throw new Error("ELI_MODEL env var required (e.g., anthropic:claude-haiku-4-5-20251001)");
+  if (!genSpec) throw new Error("INTERVIEWER_MODEL env var required (e.g., anthropic:claude-haiku-4-5-20251001)");
 
   return {
     judge: resolveModel(judgeSpec),
@@ -71,14 +71,14 @@ export interface DriverConfig {
 export function loadModelLabels(): import("./types.js").ModelLabels {
   const driverType = (process.env.T3_DRIVER ?? "cli") as DriverType;
   if (driverType === "cli") {
-    const gen = process.env.CLI_ELI_MODEL ?? "cli-default";
+    const gen = process.env.CLI_INTERVIEWER_MODEL ?? "cli-default";
     return {
       generation: gen,
       stakeholder: process.env.CLI_SH_MODEL ?? gen,
       judge: process.env.CLI_JUDGE_MODEL ?? "cli-default",
     };
   }
-  const gen = process.env.ELI_MODEL ?? "unknown";
+  const gen = process.env.INTERVIEWER_MODEL ?? "unknown";
   return {
     generation: gen,
     stakeholder: process.env.SH_MODEL ?? gen,
@@ -91,7 +91,7 @@ export function loadDriverConfig(): DriverConfig {
 
   if (driverType === "cli") {
     const judgeModel = process.env.CLI_JUDGE_MODEL;
-    const genModel = process.env.CLI_ELI_MODEL;
+    const genModel = process.env.CLI_INTERVIEWER_MODEL;
     const shModel = process.env.CLI_SH_MODEL;
     return {
       generation: createCliDriver({ model: genModel }),

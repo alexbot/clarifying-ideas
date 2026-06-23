@@ -14,7 +14,7 @@ The durable execution ADR establishes that workflow functions must be determinis
 Two existing precedents inform the design:
 
 1. **`.debug` marker file** — dropping `.debug` next to the bundle attaches a Node inspector. Same activation pattern (marker file = opt-in), different mechanism (interactive vs passive).
-2. **Session state as implicit trace** — `.elaborate/session.yaml` contains the full entry log (completed + suspended calls). This is the truth for *what happened*, but not *how* (timing, replay behavior, resolution path, errors) or *what was said* (prompt messages, extraction data).
+2. **Session state as implicit trace** — `.clarifying-ideas/session.yaml` contains the full entry log (completed + suspended calls). This is the truth for *what happened*, but not *how* (timing, replay behavior, resolution path, errors) or *what was said* (prompt messages, extraction data).
 
 ## Decision
 
@@ -22,13 +22,13 @@ Two existing precedents inform the design:
 
 A `.log` marker file in the skill directory (next to the bundle) enables logging. When absent, the logger is a no-op (null-object pattern — zero overhead). The marker file's contents are ignored for now but designed to carry configuration later (log level, retention).
 
-This aligns with the `.debug` marker — both live in the skill directory, both use the same activation pattern (drop a file to opt in). The skill directory always exists; `.elaborate/` may not (it's created on first session). The marker file's contents are ignored for now but designed to carry configuration later (log level, retention).
+This aligns with the `.debug` marker — both live in the skill directory, both use the same activation pattern (drop a file to opt in). The skill directory always exists; `.clarifying-ideas/` may not (it's created on first session). The marker file's contents are ignored for now but designed to carry configuration later (log level, retention).
 
 Rationale for opt-in: in normal operation nobody reads the log. Writing files by default adds friction without value. Opt-in via marker file is zero-config when disabled and trivial to enable.
 
 ### 2. File sink
 
-Log entries append to `.elaborate/log.jsonl`. Not stdout (contaminates the skill-agent communication channel). Not stderr (ephemeral — lost between invocations, cannot correlate across a multi-turn session).
+Log entries append to `.clarifying-ideas/log.jsonl`. Not stdout (contaminates the skill-agent communication channel). Not stderr (ephemeral — lost between invocations, cannot correlate across a multi-turn session).
 
 File I/O uses `appendFileSync`. The oneshot process model (3-5 writes per invocation) makes buffering, locking, and connection management unnecessary. Long-lived test processes also work correctly — `appendFileSync` is safe for both patterns.
 

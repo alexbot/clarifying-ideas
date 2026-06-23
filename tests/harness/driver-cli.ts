@@ -1,4 +1,5 @@
 import { execSync, spawn, type ChildProcess } from "node:child_process";
+import { existsSync } from "node:fs";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import type { z } from "zod";
 import type { T3Driver } from "./driver.js";
@@ -20,8 +21,13 @@ function resolveClaudeCli(): { cmd: string; prefix: string[] } {
   try {
     const which = execSync("where claude.cmd", { encoding: "utf-8" }).trim().split("\n")[0].trim();
     const dir = which.replace(/claude\.cmd$/i, "");
-    const cliJs = `${dir}node_modules\\@anthropic-ai\\claude-code\\cli.js`;
-    return { cmd: process.execPath, prefix: [cliJs] };
+    const pkgDir = `${dir}node_modules\\@anthropic-ai\\claude-code\\`;
+    // Newer claude-code ships a native binary; older versions ship cli.js.
+    const cliExe = `${pkgDir}bin\\claude.exe`;
+    if (existsSync(cliExe)) return { cmd: cliExe, prefix: [] };
+    const cliJs = `${pkgDir}cli.js`;
+    if (existsSync(cliJs)) return { cmd: process.execPath, prefix: [cliJs] };
+    return { cmd: "claude", prefix: [] };
   } catch {
     return { cmd: "claude", prefix: [] };
   }

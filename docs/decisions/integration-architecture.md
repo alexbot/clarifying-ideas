@@ -5,7 +5,7 @@ status: accepted
 
 ## Context
 
-Elaborate needs to integrate with LLMs to power its interview conversations. The fundamental question: should Elaborate be a standalone tool, or should it live inside coding assistants (Claude Code, Cursor, Copilot) that developers already use?
+Clarifying Ideas needs to integrate with LLMs to power its interview conversations. The fundamental question: should Clarifying Ideas be a standalone tool, or should it live inside coding assistants (Claude Code, Cursor, Copilot) that developers already use?
 
 Investigation of coding assistant extension mechanisms revealed:
 
@@ -15,7 +15,7 @@ Investigation of coding assistant extension mechanisms revealed:
 
 3. Skills can invoke scripts (TypeScript, Python, bash), enabling a **thin skill layer on top of a proper script**.
 
-A key architectural tension arose: should Elaborate's methodology live in SKILL.md instructions (LLM interprets and follows), or in code (deterministic, testable)? The instructions-only approach has problems:
+A key architectural tension arose: should Clarifying Ideas's methodology live in SKILL.md instructions (LLM interprets and follows), or in code (deterministic, testable)? The instructions-only approach has problems:
 - Can't unit test markdown
 - LLM may deviate from instructions
 - Debugging is opaque ("why did it do that?")
@@ -24,28 +24,28 @@ A key architectural tension arose: should Elaborate's methodology live in SKILL.
 
 ### 1. Skills as integration mechanism
 
-Elaborate integrates with coding assistants via Agent Skills (agentskills.io standard). The Skill is a **thin orchestration layer** that tells the assistant when and how to invoke Elaborate's script.
+Clarifying Ideas integrates with coding assistants via Agent Skills (agentskills.io standard). The Skill is a **thin orchestration layer** that tells the assistant when and how to invoke Clarifying Ideas's script.
 
-### 2. Elaborate script as external TypeScript package
+### 2. Clarifying Ideas script as external TypeScript package
 
-Elaborate's logic (phases, durable execution, artifact validation) lives in a TypeScript package, **external to user projects**. Distributed as a bundled CJS artifact alongside SKILL.md:
+Clarifying Ideas's logic (phases, durable execution, artifact validation) lives in a TypeScript package, **external to user projects**. Distributed as a bundled CJS artifact alongside SKILL.md:
 
 ```
 my-project/
-├── .claude/skills/elaborate/
+├── .claude/skills/clarifying-ideas/
 │   ├── SKILL.md          # Thin orchestration layer
-│   └── elaborate.cjs     # Bundled adapter + all deps (esbuild)
-├── .elaborate/                 # Session state, artifacts
+│   └── clarifying-ideas.cjs  # Bundled adapter + all deps (esbuild)
+├── .clarifying-ideas/                 # Session state, artifacts
 └── (user's code)
 ```
 
 The bundle includes all dependencies (yaml, zod) — no node_modules pollution, no install step. Works for Python, Go, Rust, any project type.
 
-### 3. File-based state in `.elaborate/`
+### 3. File-based state in `.clarifying-ideas/`
 
 Session state and artifacts live in the user's repository:
 ```
-.elaborate/
+.clarifying-ideas/
 └── session.yaml          # All session data (state, artifacts, conversation)
 ```
 
@@ -68,15 +68,15 @@ The script cannot call the LLM directly — it's a short-lived process that runs
 
 ### 6. What we are NOT doing
 
-- **MCP servers**: MCP is for external services/APIs. Elaborate's value is procedural knowledge, not external data. Skills are simpler and sufficient.
+- **MCP servers**: MCP is for external services/APIs. Clarifying Ideas's value is procedural knowledge, not external data. Skills are simpler and sufficient.
 - **Instructions-only approach**: Script logic lives in testable TypeScript, not SKILL.md prose that the LLM interprets.
-- **Elaborate inside user's project**: The script package is external to avoid dependency pollution.
+- **Clarifying Ideas inside user's project**: The script package is external to avoid dependency pollution.
 
 ## Consequences
 
 **Positive:**
 
-- Zero friction for developers — Elaborate runs in their existing coding assistant
+- Zero friction for developers — Clarifying Ideas runs in their existing coding assistant
 - No separate LLM cost for embedded use — host assistant provides the LLM
 - Testable script — unit tests for phases, workflows, validation
 - Deterministic behavior — code executes logic, not LLM interpretation

@@ -74,7 +74,7 @@ function reconstructTranscriptFromLog(logPath: string, sessionDir: string): Mess
 
   for (const line of lines) {
     const entry = JSON.parse(line);
-    if (entry.event === "elaborate" && entry.target === "user") {
+    if (entry.event === "interviewer" && entry.target === "user") {
       interviewerMessages.push(entry.message);
     }
     if (entry.event === "stakeholder_done" && entry.response) {
@@ -98,7 +98,7 @@ function reconstructTranscriptFromLog(logPath: string, sessionDir: string): Mess
   if (!fs.existsSync(sessionDir)) {
     throw new Error(`Cannot reconstruct transcript: no SH responses in JSONL and session dir ${sessionDir} not found`);
   }
-  const stateDir = join(sessionDir, ".elaborate");
+  const stateDir = join(sessionDir, ".clarifying-ideas");
   const files = fs.readdirSync(stateDir).filter((f) => f.endsWith(".yaml") && !f.includes("corrupt"));
   const sessionFile = files.sort((a, b) =>
     fs.statSync(join(stateDir, b)).mtimeMs - fs.statSync(join(stateDir, a)).mtimeMs

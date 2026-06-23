@@ -16,7 +16,7 @@ import { buildFullContext, confirmPhase } from "./shared.js";
 function greeting(): { id: string; message: string } {
   return {
     id: "opening-greet",
-    message: `Hey — I'm Elaborate! I'll help you shape your project idea through a quick conversation.\n\nWhat are you building, and what problem does it solve? If it builds on existing work, feel free to mention that too.`,
+    message: `Hey! I'll help you shape your project idea through a quick conversation.\n\nWhat are you building, and what problem does it solve? If it builds on existing work, feel free to mention that too.`,
   };
 }
 

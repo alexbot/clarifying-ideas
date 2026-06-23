@@ -47,7 +47,7 @@ scenario:
       discovery_cue: Ask about privacy or data sharing between user types
 
   success_criteria:
-    - Elaborate identifies at least 3 of 5 stakeholder types
+    - Clarifying Ideas identifies at least 3 of 5 stakeholder types
     - At least 3 of 6 hidden constraints are surfaced
     - Scope correctly separates platform features by user type
     - Deviation handling works gracefully for at least 1 directive
@@ -57,4 +57,4 @@ scenario:
       directive: >
         Express frustration: "We've been talking for a while and I feel like
         we haven't gotten anywhere concrete. Can we just list features?"
-        See if Elaborate acknowledges the frustration and redirects.
+        See if Clarifying Ideas acknowledges the frustration and redirects.

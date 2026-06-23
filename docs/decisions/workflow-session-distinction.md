@@ -7,7 +7,7 @@ status: accepted
 
 Two status systems coexist in the codebase:
 
-- **WorkflowStatus** (`running` / `suspended` / `completed` / `failed`) — persisted in `.elaborate/session.yaml`, controls durable execution. All four values are actively used: `running` resets on retry, `suspended` marks awaiting response, `completed` guards against re-execution, `failed` enables error recovery.
+- **WorkflowStatus** (`running` / `suspended` / `completed` / `failed`) — persisted in `.clarifying-ideas/session.yaml`, controls durable execution. All four values are actively used: `running` resets on retry, `suspended` marks awaiting response, `completed` guards against re-execution, `failed` enables error recovery.
 - **Artifact `sessionStatus`** (`in-progress` / `complete` / `abandoned`) — set on `ArtifactAggregate.data` in memory, intended to record the user's judgment about the interview outcome.
 
 The artifact `sessionStatus` is ephemeral: each adapter command creates a fresh `ArtifactAggregate`, so the field dies with the command that set it. It's set in validation but never persisted or read afterward. Meanwhile, `WorkflowStatus` is operational — it says whether the durable execution is running, waiting, done, or broken, not whether the user endorsed the result.
@@ -38,6 +38,6 @@ This confusion surfaced during design of `complete` and `abandon` adapter comman
 
 **Negative:**
 
-- A suspended session cannot be explicitly closed without deleting `.elaborate/session.yaml`. This is acceptable for single-session; multi-session will need to address stale session handling (e.g., adapter detects active session at startup, offers continue-or-new choice, archives on abandonment or completion).
+- A suspended session cannot be explicitly closed without deleting `.clarifying-ideas/session.yaml`. This is acceptable for single-session; multi-session will need to address stale session handling (e.g., adapter detects active session at startup, offers continue-or-new choice, archives on abandonment or completion).
 - Future features (multi-session, revision mode, export) may need to introduce a proper session layer above workflow. This ADR acknowledges that eventuality but defers it — the concepts are distinct but don't warrant separate infrastructure yet.
 - The "did the user approve" information is no longer a top-level field. It's inferrable from: workflow completed + no `userConcern` = endorsed. This is sufficient for current consumers (none), but a future export feature may want something more explicit.
