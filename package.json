@@ -67,7 +67,7 @@
     "@types/node": "^20.0.0",
     "ai": "^6.0.168",
     "esbuild": "^0.28.1",
-    "eslint": "^9.0.0",
+    "eslint": "^10.7.0",
     "typescript": "^5.0.0",
     "typescript-eslint": "^8.0.0",
     "vitest": "^3.2.6",
